@@ -85,3 +85,4 @@ int __fastcall main(int argc, const char **argv, const char **envp)
     return 0;
   }
 }
+printf '\x8a\x28\x47\x39\x99\xf9\x59\x47\x38\x38\xb9\x6a\xa8\x78\x79\xc7' 
