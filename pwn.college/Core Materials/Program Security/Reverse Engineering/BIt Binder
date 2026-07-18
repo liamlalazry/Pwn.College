@@ -16,3 +16,72 @@ result in var_5A
 takes offset of inputs array
 the array steps 1 step up and gets the value that was in rax
 counter up 
+text:0000555555555545
+.text:0000555555555545 loc_555555555545:
+.text:0000555555555545 lea     rdx, [rbp+ptr]
+.text:0000555555555549 mov     rax, [rbp+counter]
+.text:000055555555554D add     rax, rdx
+.text:0000555555555550 movzx   eax, byte ptr [rax]
+.text:0000555555555553 sub     eax, 3
+.text:0000555555555556 mov     [rbp+var_59], al
+.text:0000555555555559 movzx   eax, [rbp+var_59]
+.text:000055555555555D shr     al, 4
+.text:0000555555555560 mov     [rbp+ZeroMaker], al
+.text:0000555555555563 movzx   eax, [rbp+var_59]
+.text:0000555555555567 shl     eax, 4
+.text:000055555555556A mov     [rbp+var_5B], al
+.text:000055555555556D movzx   edx, [rbp+ZeroMaker]
+.text:0000555555555571 movzx   eax, [rbp+var_5B]
+.text:0000555555555575 or      eax, edx
+.text:0000555555555577 mov     [rbp+Or_Results], al
+.text:000055555555557A movzx   eax, [rbp+Or_Results]
+.text:000055555555557E lea     rcx, [rbp+InputArray]
+.text:0000555555555582 mov     rdx, [rbp+counter]
+.text:0000555555555586 add     rdx, rcx
+.text:0000555555555589 mov     [rdx], al
+.text:000055555555558B add     [rbp+counter], 1
+int __fastcall main(int argc, const char **argv, const char **envp)
+{
+  unsigned __int64 counter; // [rsp+28h] [rbp-58h]
+  size_t v6; // [rsp+38h] [rbp-48h]
+  _QWORD s2[4]; // [rsp+40h] [rbp-40h] BYREF
+  _QWORD InputArray[4]; // [rsp+60h] [rbp-20h] BYREF
+
+  InputArray[3] = __readfsqword(0x28u);
+  setvbuf(stream: stdin, buf: nullptr, modes: 2, n: 0);
+  setvbuf(stream: stdout, buf: nullptr, modes: 2, n: 0);
+  puts(s: "###");
+  printf(format: "### Welcome to %s!\n", *argv);
+  puts(s: "###");
+  putchar(c: 10);
+  strcpy((char *)s2, "xRDcioeDSSkvZWgL");
+  BYTE1(s2[2]) = 0;
+  WORD1(s2[2]) = 0;
+  HIDWORD(s2[2]) = 0;
+  s2[3] = 0;
+  InputArray[0] = 0;
+  InputArray[1] = 0;
+  printf(format: "Enter a %d-byte key:\n", 16);
+  v6 = fread(ptr: &s2[2], size: 1u, n: 0x10u, stream: stdin);
+  if ( v6 == 16 )
+  {
+    for ( counter = 0; counter < 0x10; ++counter )
+      *((_BYTE *)InputArray + counter) = ((unsigned __int8)(*((_BYTE *)&s2[2] + counter) - 3) >> 4)
+                                       | (16 * (*((_BYTE *)&s2[2] + counter) - 3));
+    if ( memcmp(s1: InputArray, s2, n: 0x10u) == 0 )
+    {
+      puts(s: "Correct!");
+      win();
+    }
+    else
+    {
+      puts(s: "Incorrect!");
+    }
+    return 0;
+  }
+  else
+  {
+    printf(format: "Read %zu bytes, expected %zu.\n", v6, 0x10u);
+    return 0;
+  }
+}
