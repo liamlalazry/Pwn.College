@@ -1,0 +1,270 @@
+.text:0000555555555545
+.text:0000555555555545 loc_555555555545:
+.text:0000555555555545 lea     rdx, [rbp+ptr]
+.text:0000555555555549 mov     rax, [rbp+var_58]
+.text:000055555555554D add     rax, rdx
+.text:0000555555555550 movzx   eax, byte ptr [rax]
+.text:0000555555555553 and     eax, 7Fh
+.text:0000555555555556 mov     [rbp+var_5A], al
+.text:0000555555555559 movzx   eax, [rbp+var_5A]
+.text:000055555555555D movzx   eax, al
+.text:0000555555555560 cdqe
+.text:0000555555555562 lea     rdx, d
+.text:0000555555555569 movzx   eax, byte ptr [rax+rdx]
+.text:000055555555556D mov     [rbp+var_59], al
+.text:0000555555555570 movzx   eax, [rbp+var_59]
+.text:0000555555555574 lea     rcx, [rbp+s1]
+.text:0000555555555578 mov     rdx, [rbp+var_58]
+.text:000055555555557C add     rdx, rcx
+.text:000055555555557F mov     [rdx], al
+.text:0000555555555581 add     [rbp+var_58], 1
+
+int __fastcall main(int argc, const char **argv, const char **envp)
+{
+  unsigned __int64 i; // [rsp+28h] [rbp-58h]
+  size_t v6; // [rsp+38h] [rbp-48h]
+  _QWORD s2[4]; // [rsp+40h] [rbp-40h] BYREF
+  _QWORD s1[4]; // [rsp+60h] [rbp-20h] BYREF
+
+  s1[3] = __readfsqword(0x28u);
+  setvbuf(stream: stdin, buf: nullptr, modes: 2, n: 0);
+  setvbuf(stream: stdout, buf: nullptr, modes: 2, n: 0);
+  puts(s: "###");
+  printf(format: "### Welcome to %s!\n", *argv);
+  puts(s: "###");
+  putchar(c: 10);
+  strcpy((char *)s2, "roMuMbpawXAEoSkA");
+  BYTE1(s2[2]) = 0;
+  WORD1(s2[2]) = 0;
+  HIDWORD(s2[2]) = 0;
+  s2[3] = 0;
+  s1[0] = 0;
+  s1[1] = 0;
+  printf(format: "Enter a %d-byte key:\n", 16);
+  v6 = fread(ptr: &s2[2], size: 1u, n: 0x10u, stream: stdin);
+  if ( v6 == 16 )
+  {
+    for ( i = 0; i < 0x10; ++i )
+      *((_BYTE *)s1 + i) = d[*((_BYTE *)&s2[2] + i) & 0x7F];
+    if ( memcmp(s1, s2, n: 0x10u) == 0 )
+    {
+      puts(s: "Correct!");
+      win();
+    }
+    else
+    {
+      puts(s: "Incorrect!");
+    }
+    return 0;
+  }
+  else
+  {
+    printf(format: "Read %zu bytes, expected %zu.\n", v6, 0x10u);
+    return 0;
+  }
+}
+.rodata:0000555555556140 d dw 6E0Dh                              ; DATA XREF: main+172↑o
+.rodata:0000555555556142 db  30h ; 0
+.rodata:0000555555556143 db  63h ; c
+.rodata:0000555555556144 db  11h
+.rodata:0000555555556145 db  21h ; !
+.rodata:0000555555556146 db    9
+.rodata:0000555555556147 db  2Ah ; *
+.rodata:0000555555556148 db  79h ; y
+.rodata:0000555555556149 db  4Fh ; O
+.rodata:000055555555614A db  1Ah
+.rodata:000055555555614B db  61h ; a
+.rodata:000055555555614C db  73h ; s
+.rodata:000055555555614D db  13h
+.rodata:000055555555614E db  7Ch ; |
+.rodata:000055555555614F db  1Bh
+.rodata:0000555555556150 db  2Fh ; /
+.rodata:0000555555556151 db  2Dh ; -
+.rodata:0000555555556152 db  53h ; S
+.rodata:0000555555556153 db  27h ; '
+.rodata:0000555555556154 db  28h ; (
+.rodata:0000555555556155 db  19h
+.rodata:0000555555556156 db  20h
+.rodata:0000555555556157 db  1Fh
+.rodata:0000555555556158 db  44h ; D
+.rodata:0000555555556159 db  4Ch ; L
+.rodata:000055555555615A db  54h ; T
+.rodata:000055555555615B db  52h ; R
+.rodata:000055555555615C db  57h ; W
+.rodata:000055555555615D db  47h ; G
+.rodata:000055555555615E db  6Dh ; m
+.rodata:000055555555615F db  70h ; p
+.rodata:0000555555556160 db  59h ; Y
+.rodata:0000555555556161 db  71h ; q
+.rodata:0000555555556162 db  55h ; U
+.rodata:0000555555556163 db    0
+.rodata:0000555555556164 db  78h ; x
+.rodata:0000555555556165 db  5Eh ; ^
+.rodata:0000555555556166 db  4Ah ; J
+.rodata:0000555555556167 db  0Ch
+.rodata:0000555555556168 db  3Eh ; >
+.rodata:0000555555556169 db  1Eh
+.rodata:000055555555616A db    7
+.rodata:000055555555616B db  17h
+.rodata:000055555555616C db  74h ; t
+.rodata:000055555555616D db  10h
+.rodata:000055555555616E db    4
+.rodata:000055555555616F db    1
+.rodata:0000555555556170 db  7Fh ; 
+.rodata:0000555555556171 db  7Ah ; z
+.rodata:0000555555556172 db  3Fh ; ?
+.rodata:0000555555556173 db  2Ch ; ,
+.rodata:0000555555556174 db  0Eh
+.rodata:0000555555556175 db  6Ch ; l
+.rodata:0000555555556176 db  1Ch
+.rodata:0000555555556177 db  37h ; 7
+.rodata:0000555555556178 db  7Dh ; }
+.rodata:0000555555556179 db  3Ah ; :
+.rodata:000055555555617A db  15h
+.rodata:000055555555617B db  31h ; 1
+.rodata:000055555555617C db  23h ; #
+.rodata:000055555555617D db  36h ; 6
+.rodata:000055555555617E db  18h
+.rodata:000055555555617F db  38h ; 8
+.rodata:0000555555556180 db  64h ; d
+.rodata:0000555555556181 db  0Fh
+.rodata:0000555555556182 db  5Fh ; _
+.rodata:0000555555556183 db  3Ch ; <
+.rodata:0000555555556184 db    6
+.rodata:0000555555556185 db  29h ; )
+.rodata:0000555555556186 db  33h ; 3
+.rodata:0000555555556187 db  43h ; C
+.rodata:0000555555556188 db  45h ; E
+.rodata:0000555555556189 db  4Dh ; M
+.rodata:000055555555618A db  65h ; e
+.rodata:000055555555618B db  26h ; &
+.rodata:000055555555618C db    5
+.rodata:000055555555618D db  4Bh ; K
+.rodata:000055555555618E db  67h ; g
+.rodata:000055555555618F db  6Ah ; j
+.rodata:0000555555556190 db  35h ; 5
+.rodata:0000555555556191 db  68h ; h
+.rodata:0000555555556192 db  49h ; I
+.rodata:0000555555556193 db  2Eh ; .
+.rodata:0000555555556194 db  14h
+.rodata:0000555555556195 db  77h ; w
+.rodata:0000555555556196 db  0Ah
+.rodata:0000555555556197 db  1Dh
+.rodata:0000555555556198 db  3Bh ; ;
+.rodata:0000555555556199 db  76h ; v
+.rodata:000055555555619A db  6Bh ; k
+.rodata:000055555555619B db  24h ; $
+.rodata:000055555555619C db    2
+.rodata:000055555555619D db  62h ; b
+.rodata:000055555555619E db  40h ; @
+.rodata:000055555555619F db  39h ; 9
+.rodata:00005555555561A0 db  5Ah ; Z
+.rodata:00005555555561A1 db  7Eh ; ~
+.rodata:00005555555561A2 db  3Dh ; =
+.rodata:00005555555561A3 db    3
+.rodata:00005555555561A4 db  60h ; `
+.rodata:00005555555561A5 db  56h ; V
+.rodata:00005555555561A6 db  69h ; i
+.rodata:00005555555561A7 db  46h ; F
+.rodata:00005555555561A8 db  5Bh ; [
+.rodata:00005555555561A9 db  51h ; Q
+.rodata:00005555555561AA db  58h ; X
+.rodata:00005555555561AB db    8
+.rodata:00005555555561AC db  16h
+.rodata:00005555555561AD db  5Ch ; \
+.rodata:00005555555561AE db  0Bh
+.rodata:00005555555561AF db  25h ; %
+.rodata:00005555555561B0 db  72h ; r
+.rodata:00005555555561B1 db  41h ; A
+.rodata:00005555555561B2 db  22h ; "
+.rodata:00005555555561B3 db  34h ; 4
+.rodata:00005555555561B4 db  66h ; f
+.rodata:00005555555561B5 db  2Bh ; +
+.rodata:00005555555561B6 db  48h ; H
+.rodata:00005555555561B7 db  42h ; B
+.rodata:00005555555561B8 db  50h ; P
+.rodata:00005555555561B9 db  7Bh ; {
+.rodata:00005555555561BA db  5Dh ; ]
+.rodata:00005555555561BB db  12h
+.rodata:00005555555561BC db  4Eh ; N
+.rodata:00005555555561BD db  32h ; 2
+.rodata:00005555555561BE db  75h ; u
+.rodata:00005555555561BF db  6Fh ; o
+
+
+and 7f on input character tested by array 
+rdx gets 2A09211163306E0D 
+eax -> what inside [rax+2A09211163306E0D] 
+ - goal roMuMbpawXAEoSkA
+ - In ASCII 
+ 72 - r 40 
+ 6f - o - BF
+ 4D - M - 89
+ 75 - u - BE
+ 4D - M - 89
+ 62 - b - 9d
+ 70 - p - B8
+ 61 - a - 4B 
+ 77 - w - 95
+ 58 - X AA
+ 41 - A B1
+ 45 - E 88
+ 6F - o - BF
+ 53 - S - 52
+ 6B - k - 9a
+ 41 - A - B1
+ 
+ 7Fh, 49h, 7Eh, 49h, 5Dh, 78h, 0Bh, 55h, 6Ah, 71h, 48h, 7Fh, 12h, 5Ah, 71h
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.rodata:0000555555556170 db  7Fh ; 
+.rodata:0000555555556171 db  7Ah ; z
+.rodata:0000555555556172 db  3Fh ; ?
+.rodata:0000555555556173 db  2Ch ; ,
+.rodata:0000555555556174 db  0Eh
+.rodata:0000555555556175 db  6Ch ; l
+.rodata:0000555555556176 db  1Ch
+.rodata:0000555555556177 db  37h ; 7
+.rodata:0000555555556178 db  7Dh ; }
+.rodata:0000555555556179 db  3Ah ; :
+.rodata:000055555555617A db  15h
+.rodata:000055555555617B db  31h ; 1
+.rodata:000055555555617C db  23h ; #
+.rodata:000055555555617D db  36h ; 6
+.rodata:000055555555617E db  18h
+.rodata:000055555555617F db  38h ; 8
+.rodata:0000555555556180 db  64h ; d
+.rodata:0000555555556181 db  0Fh
+.rodata:0000555555556182 db  5Fh ; _
+.rodata:0000555555556183 db  3Ch ; <
+.rodata:0000555555556184 db    6
+.rodata:0000555555556185 db  29h ; )
+.rodata:0000555555556186 db  33h ; 3
+.rodata:0000555555556187 db  43h ; C
+
+printf '\x00\x7F\x49\x7E\x49\x5D\x78\x0B\x55\x6A\x71\x48\x7F\x12\x5A\x71' | /home/kali/Downloads/substitution-sorcery
+###
+### Welcome to /home/kali/Downloads/substitution-sorcery!
+###
+
+Enter a 16-byte key:
+Incorrect!
