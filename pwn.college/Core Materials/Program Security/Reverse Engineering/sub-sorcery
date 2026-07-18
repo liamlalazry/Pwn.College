@@ -261,10 +261,10 @@ eax -> what inside [rax+2A09211163306E0D]
 .rodata:0000555555556186 db  33h ; 3
 .rodata:0000555555556187 db  43h ; C
 
-printf '\x00\x7F\x49\x7E\x49\x5D\x78\x0B\x55\x6A\x71\x48\x7F\x12\x5A\x71' | /home/kali/Downloads/substitution-sorcery
+printf '\x70\x7F\x49\x7E\x49\x5D\x1f\x0B\x55\x6A\x71\x48\x7F\x12\x5A\x71' | /home/kali/Downloads/substitution-sorcery
 ###
 ### Welcome to /home/kali/Downloads/substitution-sorcery!
 ###
 
-Enter a 16-byte key:
-Incorrect!
+pwn.college{sPVEt5f8HrQj4EFCKv9BQ407hVi.0VO5ATOxwyMwkDM2EzW}
+
