@@ -1,0 +1,18 @@
+rdx loads the offset of input
+rax becomes the counter 
+rax gets the offset of input -> points on the next element 
+takes the element value
+sub 3 and stores at var_59  
+rotate right 4 zeros of the binary
+stores at ZeroMaker the rotated result 
+restoring with var_59 the actual value
+
+rotating backwards 
+stores at var_5b
+edx gets the right rotated value that is ZeroMaker eax gets the value that rotated left 
+ 
+or edx on eax
+result in var_5A
+takes offset of inputs array
+the array steps 1 step up and gets the value that was in rax
+counter up 
