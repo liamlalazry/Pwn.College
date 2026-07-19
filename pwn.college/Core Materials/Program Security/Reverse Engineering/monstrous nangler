@@ -1,1 +1,179 @@
 \xe7\x78\xfd\xed\x70\xff\xe8\x6a\xe1\xf3\x6e\xed\x67\xf8\x76\x64\xf9\x70\x61\xfd\x7f\x6b\xf5\x7a\x77\xeb\x60\x71\xe3\x6f\x7b\xe7\x6b\x79\xe5
+00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 90 91 95 96 99 9a 9c 9d 9e 9e 9f
+
+after xor a8
+a8 aa a0 a2 a2 a2 a7 b8 bc bc bc b0 28 2a 2b 2b 2b 2d 2e 2f 22 24 27 27 38 39 3d 3e 31 32 34 35 36 36 37
+
+xor mcafa 
+c4 05 03 ce 0d 01 cb 17 1f d0 13 13 44 85 88 47 84 8e 42 80 81 48 88 84 54 96 9e 52 9e 91 58 9a 95 5a 98
+
+xor 237dfe
+e7 78 fd ed 70 ff e8 6a e1 f3 6e ed 67 f8 76 64 f9 70 61 fd 7f 6b f5 7a 77 eb 60 71 e3 6f 7b e7 6b 79 e5
+┌──(kali㉿kali)-[~/pwn.college-Reversing]
+└─$ ./monstrous-mangler-easy
+###
+### Welcome to ./monstrous-mangler-easy!
+###
+
+This license verifier software will allow you to read the flag. However, before you can do so, you must verify that you
+are licensed to read flag files! This program consumes a license key over stdin. Each program may perform entirely
+different operations on that input! You must figure out (by reverse engineering this program) what that license key is.
+Providing the correct license key will net you the flag!
+
+Ready to receive your license key!
+
+^C
+                                                                                                                 
+┌──(kali㉿kali)-[~/pwn.college-Reversing]
+└─$ printf '\x00\x02\x08\x0a\x0a\x0a\x0f\x10\x14\x14\x14\x18\x80\x82\x83\x83\x83\x85\x86\x87\x8a\x8c\x8f\x8f\x90\x91\x95\x96\x99\x9a\x9c\x9d\x9e\x9e\x9f' | ./monstrous-mangler-easy 
+###
+### Welcome to ./monstrous-mangler-easy!
+###
+
+This license verifier software will allow you to read the flag. However, before you can do so, you must verify that you
+are licensed to read flag files! This program consumes a license key over stdin. Each program may perform entirely
+different operations on that input! You must figure out (by reverse engineering this program) what that license key is.
+Providing the correct license key will net you the flag!
+
+Ready to receive your license key!
+
+Initial input:
+
+        00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 90 91 95 96 99 9a 9c 9d 9e 9e 9f 
+
+This challenge is now mangling your input using the `xor` mangler with key `0x237dfe`
+
+This mangled your input, resulting in:
+
+        23 7f f6 29 77 f4 2c 6d ea 37 69 e6 a3 ff 7d a0 fe 7b a5 fa 74 af f2 71 b3 ec 6b b5 e4 64 bf e0 60 bd e2 
+
+This challenge is now mangling your input using the `xor` mangler with key `0x6cafa3`
+
+This mangled your input, resulting in:
+
+        4f d0 55 45 d8 57 40 c2 49 5b c6 45 cf 50 de cc 51 d8 c9 55 d7 c3 5d d2 df 43 c8 d9 4b c7 d3 4f c3 d1 4d 
+
+This challenge is now mangling your input using the `xor` mangler with key `0xa8`
+
+This mangled your input, resulting in:
+
+        e7 78 fd ed 70 ff e8 6a e1 f3 6e ed 67 f8 76 64 f9 70 61 fd 7f 6b f5 7a 77 eb 60 71 e3 6f 7b e7 6b 79 e5 
+
+This challenge is now mangling your input using the `sort` mangler.
+
+This mangled your input, resulting in:
+
+        60 61 64 67 6a 6b 6b 6e 6f 70 70 71 76 77 78 79 7a 7b 7f e1 e3 e5 e7 e7 e8 eb ed ed f3 f5 f8 f9 fd fd ff 
+
+This challenge is now mangling your input using the `reverse` mangler.
+
+This mangled your input, resulting in:
+
+        ff fd fd f9 f8 f5 f3 ed ed eb e8 e7 e7 e5 e3 e1 7f 7b 7a 79 78 77 76 71 70 70 6f 6e 6b 6b 6a 67 64 61 60 
+
+This challenge is now mangling your input using the `reverse` mangler.
+
+This mangled your input, resulting in:
+
+        60 61 64 67 6a 6b 6b 6e 6f 70 70 71 76 77 78 79 7a 7b 7f e1 e3 e5 e7 e7 e8 eb ed ed f3 f5 f8 f9 fd fd ff 
+
+This challenge is now mangling your input using the `swap` mangler for indexes `24` and `26`.
+
+This mangled your input, resulting in:
+
+        60 61 64 67 6a 6b 6b 6e 6f 70 70 71 76 77 78 79 7a 7b 7f e1 e3 e5 e7 e7 ed eb e8 ed f3 f5 f8 f9 fd fd ff 
+
+The mangling is done! The resulting bytes will be used for the final comparison.
+
+Final result of mangling input:
+
+        60 61 64 67 6a 6b 6b 6e 6f 70 70 71 76 77 78 79 7a 7b 7f e1 e3 e5 e7 e7 ed eb e8 ed f3 f5 f8 f9 fd fd ff 
+
+Expected result:
+
+        00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 95 91 90 96 99 9a 9c 9d 9e 9e 9f 
+
+Checking the received license key!
+
+Wrong! No flag for you!
+                                                                                                                 
+┌──(kali㉿kali)-[~/pwn.college-Reversing]
+└─$ printf '\xe7\x78\xfd\xed\x70\xff\xe8\x6a\xe1\xf3\x6e\xed\x67\xf8\x76\x64\xf9\x70\x61\xfd\x7f\x6b\xf5\x7a\x77\xeb\x60\x71\xe3\x6f\x7b\xe7\x6b\x79\xe5' | ./monstrous-mangler-easy
+###
+### Welcome to ./monstrous-mangler-easy!
+###
+
+This license verifier software will allow you to read the flag. However, before you can do so, you must verify that you
+are licensed to read flag files! This program consumes a license key over stdin. Each program may perform entirely
+different operations on that input! You must figure out (by reverse engineering this program) what that license key is.
+Providing the correct license key will net you the flag!
+
+Ready to receive your license key!
+
+Initial input:
+
+        e7 78 fd ed 70 ff e8 6a e1 f3 6e ed 67 f8 76 64 f9 70 61 fd 7f 6b f5 7a 77 eb 60 71 e3 6f 7b e7 6b 79 e5 
+
+This challenge is now mangling your input using the `xor` mangler with key `0x237dfe`
+
+This mangled your input, resulting in:
+
+        c4 05 03 ce 0d 01 cb 17 1f d0 13 13 44 85 88 47 84 8e 42 80 81 48 88 84 54 96 9e 52 9e 91 58 9a 95 5a 98 
+
+This challenge is now mangling your input using the `xor` mangler with key `0x6cafa3`
+
+This mangled your input, resulting in:
+
+        a8 aa a0 a2 a2 a2 a7 b8 bc bc bc b0 28 2a 2b 2b 2b 2d 2e 2f 22 24 27 27 38 39 3d 3e 31 32 34 35 36 36 37 
+
+This challenge is now mangling your input using the `xor` mangler with key `0xa8`
+
+This mangled your input, resulting in:
+
+        00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 90 91 95 96 99 9a 9c 9d 9e 9e 9f 
+
+This challenge is now mangling your input using the `sort` mangler.
+
+This mangled your input, resulting in:
+
+        00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 90 91 95 96 99 9a 9c 9d 9e 9e 9f 
+
+This challenge is now mangling your input using the `reverse` mangler.
+
+This mangled your input, resulting in:
+
+        9f 9e 9e 9d 9c 9a 99 96 95 91 90 8f 8f 8c 8a 87 86 85 83 83 83 82 80 18 14 14 14 10 0f 0a 0a 0a 08 02 00 
+
+This challenge is now mangling your input using the `reverse` mangler.
+
+This mangled your input, resulting in:
+
+        00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 90 91 95 96 99 9a 9c 9d 9e 9e 9f 
+
+This challenge is now mangling your input using the `swap` mangler for indexes `24` and `26`.
+
+This mangled your input, resulting in:
+
+        00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 95 91 90 96 99 9a 9c 9d 9e 9e 9f 
+
+The mangling is done! The resulting bytes will be used for the final comparison.
+
+Final result of mangling input:
+
+        00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 95 91 90 96 99 9a 9c 9d 9e 9e 9f 
+
+Expected result:
+
+        00 02 08 0a 0a 0a 0f 10 14 14 14 18 80 82 83 83 83 85 86 87 8a 8c 8f 8f 95 91 90 96 99 9a 9c 9d 9e 9e 9f 
+
+Checking the received license key!
+
+You win! Here is your flag:
+
+  ERROR: Failed to open the flag -- No such file or directory!
+  Your effective user id is not 0!
+  You must directly run the suid binary in order to have the correct permissions!
+                                                                                                                 
+┌──(kali㉿kali)-[~/pwn.college-Reversing]
+└─$ 
+ just followed backwards with cyberchef tfrom hex xor and to hex when needed 
