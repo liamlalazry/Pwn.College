@@ -55,13 +55,305 @@ if 1 -> xor 16h
 
 
 
+main proc near                          ; DATA XREF: start+21↑o
+.text:00005555555553B0
+.text:00005555555553B0 var_48= qword ptr -48h
+.text:00005555555553B0 var_40= qword ptr -40h
+.text:00005555555553B0 var_34= dword ptr -34h
+.text:00005555555553B0 var_30= byte ptr -30h
+.text:00005555555553B0 var_2F= byte ptr -2Fh
+.text:00005555555553B0 var_2E= byte ptr -2Eh
+.text:00005555555553B0 var_2D= byte ptr -2Dh
+.text:00005555555553B0 var_2C= dword ptr -2Ch
+.text:00005555555553B0 var_28= dword ptr -28h
+.text:00005555555553B0 var_24= dword ptr -24h
+.text:00005555555553B0 buf= qword ptr -20h
+.text:00005555555553B0 var_18= qword ptr -18h
+.text:00005555555553B0 var_10= word ptr -10h
+.text:00005555555553B0 var_8= qword ptr -8
+.text:00005555555553B0
+.text:00005555555553B0 ; __unwind { // 555555554000
+.text:00005555555553B0 endbr64
+.text:00005555555553B4 push    rbp
+.text:00005555555553B5 mov     rbp, rsp
+.text:00005555555553B8 sub     rsp, 50h
+.text:00005555555553BC mov     [rbp+var_34], edi
+.text:00005555555553BF mov     [rbp+var_40], rsi
+.text:00005555555553C3 mov     [rbp+var_48], rdx
+.text:00005555555553C7 mov     rax, fs:28h
+.text:00005555555553D0 mov     [rbp+var_8], rax
+.text:00005555555553D4 xor     eax, eax
+.text:00005555555553D6 mov     rax, cs:stdin
+.text:00005555555553DD mov     ecx, 0                          ; n
+.text:00005555555553E2 mov     edx, 2                          ; modes
+.text:00005555555553E7 mov     esi, 0                          ; buf
+.text:00005555555553EC mov     rdi, rax                        ; stream
+.text:00005555555553EF call    _setvbuf
+.text:00005555555553F4 mov     rax, cs:stdout
+.text:00005555555553FB mov     ecx, 0                          ; n
+.text:0000555555555400 mov     edx, 2                          ; modes
+.text:0000555555555405 mov     esi, 0                          ; buf
+.text:000055555555540A mov     rdi, rax                        ; stream
+.text:000055555555540D call    _setvbuf
+.text:0000555555555412 lea     rdi, asc_55555555610C           ; "###"
+.text:0000555555555419 call    _puts
+.text:000055555555541E mov     rax, [rbp+var_40]
+.text:0000555555555422 mov     rax, [rax]
+.text:0000555555555425 mov     rsi, rax
+.text:0000555555555428 lea     rdi, aWelcomeToS                ; "### Welcome to %s!\n"
+.text:000055555555542F mov     eax, 0
+.text:0000555555555434 call    _printf
+.text:0000555555555439 lea     rdi, asc_55555555610C           ; "###"
+.text:0000555555555440 call    _puts
+.text:0000555555555445 mov     edi, 0Ah                        ; c
+.text:000055555555544A call    _putchar
+.text:000055555555544F lea     rdi, aThisLicenseVer            ; "This license verifier software will all"...
+.text:0000555555555456 call    _puts
+.text:000055555555545B lea     rdi, aAreLicensedToR            ; "are licensed to read flag files! This p"...
+.text:0000555555555462 call    _puts
+.text:0000555555555467 lea     rdi, aDifferentOpera            ; "different operations on that input! You"...
+.text:000055555555546E call    _puts
+.text:0000555555555473 lea     rdi, aProvidingTheCo            ; "Providing the correct license key will "...
+.text:000055555555547A call    _puts
+.text:000055555555547F mov     [rbp+buf], 0
+.text:0000555555555487 mov     [rbp+var_18], 0
+.text:000055555555548F mov     [rbp+var_10], 0
+.text:0000555555555495 lea     rdi, aReadyToReceive            ; "Ready to receive your license key!\n"
+.text:000055555555549C call    _puts
+.text:00005555555554A1 lea     rax, [rbp+buf]
+.text:00005555555554A5 mov     edx, 11h                        ; nbytes
+.text:00005555555554AA mov     rsi, rax                        ; buf
+.text:00005555555554AD mov     edi, 0                          ; fd
+.text:00005555555554B2 call    _read
+.text:00005555555554B7 movzx   eax, byte ptr [rbp+var_18+5]
+.text:00005555555554BB mov     [rbp+var_30], al
+.text:00005555555554BE movzx   eax, byte ptr [rbp+var_18+7]
+.text:00005555555554C2 mov     [rbp+var_2F], al
+.text:00005555555554C5 movzx   eax, [rbp+var_2F]
+.text:00005555555554C9 mov     byte ptr [rbp+var_18+5], al
+.text:00005555555554CC movzx   eax, [rbp+var_30]
+.text:00005555555554D0 mov     byte ptr [rbp+var_18+7], al
+.text:00005555555554D3 mov     [rbp+var_2C], 0
+.text:00005555555554DA jmp     short loc_55555555554F
+.text:00005555555554DC ; ---------------------------------------------------------------------------
+.text:00005555555554DC
+.text:00005555555554DC loc_5555555554DC:                       ; CODE XREF: main+1A3↓j
+.text:00005555555554DC mov     [rbp+var_28], 0
+.text:00005555555554E3 jmp     short loc_55555555553E
+.text:00005555555554E5 ; ---------------------------------------------------------------------------
+.text:00005555555554E5
+.text:00005555555554E5 loc_5555555554E5:                       ; CODE XREF: main+199↓j
+.text:00005555555554E5 mov     eax, [rbp+var_28]
+.text:00005555555554E8 cdqe
+.text:00005555555554EA movzx   edx, byte ptr [rbp+rax+buf]
+.text:00005555555554EF mov     eax, [rbp+var_28]
+.text:00005555555554F2 add     eax, 1
+.text:00005555555554F5 cdqe
+.text:00005555555554F7 movzx   eax, byte ptr [rbp+rax+buf]
+.text:00005555555554FC cmp     dl, al
+.text:00005555555554FE jbe     short loc_55555555553A
+.text:0000555555555500 mov     eax, [rbp+var_28]
+.text:0000555555555503 cdqe
+.text:0000555555555505 movzx   eax, byte ptr [rbp+rax+buf]
+.text:000055555555550A mov     [rbp+var_2E], al
+.text:000055555555550D mov     eax, [rbp+var_28]
+.text:0000555555555510 add     eax, 1
+.text:0000555555555513 cdqe
+.text:0000555555555515 movzx   eax, byte ptr [rbp+rax+buf]
+.text:000055555555551A mov     [rbp+var_2D], al
+.text:000055555555551D mov     eax, [rbp+var_28]
+.text:0000555555555520 cdqe
+.text:0000555555555522 movzx   edx, [rbp+var_2D]
+.text:0000555555555526 mov     byte ptr [rbp+rax+buf], dl
+.text:000055555555552A mov     eax, [rbp+var_28]
+.text:000055555555552D add     eax, 1
+.text:0000555555555530 cdqe
+.text:0000555555555532 movzx   edx, [rbp+var_2E]
+.text:0000555555555536 mov     byte ptr [rbp+rax+buf], dl
+.text:000055555555553A
+.text:000055555555553A loc_55555555553A:                       ; CODE XREF: main+14E↑j
+.text:000055555555553A add     [rbp+var_28], 1
+.text:000055555555553E
+.text:000055555555553E loc_55555555553E:                       ; CODE XREF: main+133↑j
+.text:000055555555553E mov     eax, 10h
+.text:0000555555555543 sub     eax, [rbp+var_2C]
+.text:0000555555555546 cmp     [rbp+var_28], eax
+.text:0000555555555549 jl      short loc_5555555554E5
+.text:000055555555554B add     [rbp+var_2C], 1
+.text:000055555555554F
+.text:000055555555554F loc_55555555554F:                       ; CODE XREF: main+12A↑j
+.text:000055555555554F cmp     [rbp+var_2C], 0Fh
+.text:0000555555555553 jle     short loc_5555555554DC
+.text:0000555555555555 mov     [rbp+var_24], 0
+.text:000055555555555C jmp     loc_5555555555F0
+.text:0000555555555561 ; ---------------------------------------------------------------------------
+.text:0000555555555561
+.text:0000555555555561 loc_555555555561:                       ; CODE XREF: main+244↓j
+.text:0000555555555561 mov     ecx, [rbp+var_24]
+.text:0000555555555564 movsxd  rax, ecx
+.text:0000555555555567 imul    rax, 55555556h
+.text:000055555555556E shr     rax, 20h
+.text:0000555555555572 mov     rdx, rax
+.text:0000555555555575 mov     eax, ecx
+.text:0000555555555577 sar     eax, 1Fh
+.text:000055555555557A mov     esi, edx
+.text:000055555555557C sub     esi, eax
+.text:000055555555557E mov     eax, esi
+.text:0000555555555580 mov     edx, eax
+.text:0000555555555582 add     edx, edx
+.text:0000555555555584 add     edx, eax
+.text:0000555555555586 mov     eax, ecx
+.text:0000555555555588 sub     eax, edx
+.text:000055555555558A cmp     eax, 2
+.text:000055555555558D jz      short loc_5555555555D3
+.text:000055555555558F cmp     eax, 2
+.text:0000555555555592 jg      short loc_5555555555EC
+.text:0000555555555594 test    eax, eax
+.text:0000555555555596 jz      short loc_55555555559F
+.text:0000555555555598 cmp     eax, 1
+.text:000055555555559B jz      short loc_5555555555B9
+.text:000055555555559D jmp     short loc_5555555555EC
+.text:000055555555559F ; ---------------------------------------------------------------------------
+.text:000055555555559F
+.text:000055555555559F loc_55555555559F:                       ; CODE XREF: main+1E6↑j
+.text:000055555555559F mov     eax, [rbp+var_24]
+.text:00005555555555A2 cdqe
+.text:00005555555555A4 movzx   eax, byte ptr [rbp+rax+buf]
+.text:00005555555555A9 xor     eax, 0FFFFFFD2h
+.text:00005555555555AC mov     edx, eax
+.text:00005555555555AE mov     eax, [rbp+var_24]
+.text:00005555555555B1 cdqe
+.text:00005555555555B3 mov     byte ptr [rbp+rax+buf], dl
+.text:00005555555555B7 jmp     short loc_5555555555EC
+.text:00005555555555B9 ; ---------------------------------------------------------------------------
+.text:00005555555555B9
+.text:00005555555555B9 loc_5555555555B9:                       ; CODE XREF: main+1EB↑j
+.text:00005555555555B9 mov     eax, [rbp+var_24]
+.text:00005555555555BC cdqe
+.text:00005555555555BE movzx   eax, byte ptr [rbp+rax+buf]
+.text:00005555555555C3 xor     eax, 16h
+.text:00005555555555C6 mov     edx, eax
+.text:00005555555555C8 mov     eax, [rbp+var_24]
+.text:00005555555555CB cdqe
+.text:00005555555555CD mov     byte ptr [rbp+rax+buf], dl
+.text:00005555555555D1 jmp     short loc_5555555555EC
+.text:00005555555555D3 ; ---------------------------------------------------------------------------
+.text:00005555555555D3
+.text:00005555555555D3 loc_5555555555D3:                       ; CODE XREF: main+1DD↑j
+.text:00005555555555D3 mov     eax, [rbp+var_24]
+.text:00005555555555D6 cdqe
+.text:00005555555555D8 movzx   eax, byte ptr [rbp+rax+buf]
+.text:00005555555555DD xor     eax, 0FFFFFFDBh
+.text:00005555555555E0 mov     edx, eax
+.text:00005555555555E2 mov     eax, [rbp+var_24]
+.text:00005555555555E5 cdqe
+.text:00005555555555E7 mov     byte ptr [rbp+rax+buf], dl
+.text:00005555555555EB nop
+.text:00005555555555EC
+.text:00005555555555EC loc_5555555555EC:                       ; CODE XREF: main+1E2↑j
+.text:00005555555555EC                                         ; main+1ED↑j ...
+.text:00005555555555EC add     [rbp+var_24], 1
+.text:00005555555555F0
+.text:00005555555555F0 loc_5555555555F0:                       ; CODE XREF: main+1AC↑j
+.text:00005555555555F0 cmp     [rbp+var_24], 10h
+.text:00005555555555F4 jle     loc_555555555561
+.text:00005555555555FA lea     rdi, aCheckingTheRec            ; "Checking the received license key!\n"
+.text:0000555555555601 call    _puts
+.text:0000555555555606 lea     rax, [rbp+buf]
+.text:000055555555560A mov     edx, 11h                        ; n
+.text:000055555555560F lea     rsi, unk_555555558010           ; s2
+.text:0000555555555616 mov     rdi, rax                        ; s1
+.text:0000555555555619 call    _memcmp
+.text:000055555555561E test    eax, eax
+.text:0000555555555620 jnz     short loc_555555555636
+.text:0000555555555622 mov     eax, 0
+.text:0000555555555627 call    sub_5555555552A9
+.text:000055555555562C mov     edi, 0                          ; status
+.text:0000555555555631 call    _exit
+.text:0000555555555636 ; ---------------------------------------------------------------------------
+.text:0000555555555636
+.text:0000555555555636 loc_555555555636:                       ; CODE XREF: main+270↑j
+.text:0000555555555636 lea     rdi, aWrongNoFlagFor            ; "Wrong! No flag for you!"
+.text:000055555555563D call    _puts
+.text:0000555555555642 mov     edi, 1                          ; status
+.text:0000555555555647 call    _exit
+.text:0000555555555647 ; } // starts at 5555555553B0
+.text:0000555555555647 main endp
+.text:0000555555555647
+.text:0000555555555647 ; ---------------------------------------------------------------------------
+.text:000055555555564C align 10h
+.text:0000555555555650
+.text:0000555555555650 ; =============== S U B R O U T I N E =======================================
+.text:0000555555555650
+.text:0000555555555650
+.text:0000555555555650 ; void init()
+.text:0000555555555650 init proc near                          ; DATA XREF: start+1A↑o
+.text:0000555555555650 ; __unwind { // 555555554000
+.text:0000555555555650 endbr64
+.text:0000555555555654 push    r15
+.text:0000555555555656 lea     r15, funcs_1699
+.text:000055555555565D push    r14
+.text:000055555555565F mov     r14, rdx
+.text:0000555555555662 push    r13
+.text:0000555555555664 mov     r13, rsi
+.text:0000555555555667 push    r12
+.text:0000555555555669 mov     r12d, edi
+.text:000055555555566C push    rbp
+.text:000055555555566D lea     rbp, off_555555557D68
+.text:0000555555555674 push    rbx
+.text:0000555555555675 sub     rbp, r15
+.text:0000555555555678 sub     rsp, 8
+.text:000055555555567C call    _init_proc
+.text:0000555555555681 sar     rbp, 3
+.text:0000555555555685 jz      short loc_5555555556A6
+.text:0000555555555687 xor     ebx, ebx
+.text:0000555555555689 nop     dword ptr [rax+00000000h]
+.text:0000555555555690
+.text:0000555555555690 loc_555555555690:                       ; CODE XREF: init+54↓j
+.text:0000555555555690 mov     rdx, r14
+.text:0000555555555693 mov     rsi, r13
+.text:0000555555555696 mov     edi, r12d
+.text:0000555555555699 call    ds:(funcs_1699 - 555555557D60h)[r15+rbx*8]
+.text:000055555555569D add     rbx, 1
+.text:00005555555556A1 cmp     rbp, rbx
+.text:00005555555556A4 jnz     short loc_555555555690
+.text:00005555555556A6
+.text:00005555555556A6 loc_5555555556A6:                       ; CODE XREF: init+35↑j
+.text:00005555555556A6 add     rsp, 8
+.text:00005555555556AA pop     rbx
+.text:00005555555556AB pop     rbp
+.text:00005555555556AC pop     r12
+.text:00005555555556AE pop     r13
+.text:00005555555556B0 pop     r14
+.text:00005555555556B2 pop     r15
+.text:00005555555556B4 retn
+.text:00005555555556B4 ; } // starts at 555555555650
+.text:00005555555556B4 init endp
+.text:00005555555556B4
+.text:00005555555556B4 ; ---------------------------------------------------------------------------
+.text:00005555555556B5 align 20h
+.text:00005555555556C0
+.text:00005555555556C0 ; =============== S U B R O U T I N E =======================================
+.text:00005555555556C0
+.text:00005555555556C0
+.text:00005555555556C0 ; void fini()
+.text:00005555555556C0 fini proc near                          ; DATA XREF: start+13↑o
+.text:00005555555556C0 ; __unwind { // 555555554000
+.text:00005555555556C0 endbr64
+.text:00005555555556C4 retn 
 
 
 
 
 
 
+loop:
+eax++
 
+eax < 2 -> if 0 -> xor D2h
+if 1 -> xor 16h 
+
+eax =2 -> xor third element with 0FFFFFFDBh
 
 
 
