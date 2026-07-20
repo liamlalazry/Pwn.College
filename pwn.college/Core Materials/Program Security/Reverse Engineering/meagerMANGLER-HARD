@@ -19,8 +19,10 @@ swaps between bigger and smaller number till sorted small to big
 [stack]:00007FFFFFFFDCE0 db  39h ; 9
 
 
-
-data:0000555555558011 db  75h ; u
+                                       ; DATA XREF: sub_555555555260+1B↑r
+.data:0000555555558008                                         ; .data:off_555555558008↓o
+.data:0000555555558010 unk_555555558010 db 0B0h                ; DATA XREF: main+25F↑o
+.data:0000555555558011 db  75h ; u
 .data:0000555555558012 db 0BDh
 .data:0000555555558013 db 0B4h
 .data:0000555555558014 db  70h ; p
@@ -37,7 +39,7 @@ data:0000555555558011 db  75h ; u
 .data:000055555555801F db 0AAh
 .data:0000555555558020 db  6Fh ; o
 .data:0000555555558021 db    0
-
+.data:0000555555558021 _data ends
 
 eax =2 -> xor third element with 0FFFFFFDBh
 eax < 2 -> if 0 -> xor 0FFFFFFD2h 
