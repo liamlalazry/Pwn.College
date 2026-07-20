@@ -1,0 +1,66 @@
+swaps between bigger and smaller number till sorted small to big 
+
+[stack]:00007FFFFFFFDCD0 db  31h ; 1
+[stack]:00007FFFFFFFDCD1 db  32h ; 2
+[stack]:00007FFFFFFFDCD2 db  33h ; 3
+[stack]:00007FFFFFFFDCD3 db  34h ; 4
+[stack]:00007FFFFFFFDCD4 db  35h ; 5
+[stack]:00007FFFFFFFDCD5 db  36h ; 6
+[stack]:00007FFFFFFFDCD6 db  31h ; 1
+[stack]:00007FFFFFFFDCD7 db  32h ; 2
+[stack]:00007FFFFFFFDCD8 db  33h ; 3
+[stack]:00007FFFFFFFDCD9 db  34h ; 4
+[stack]:00007FFFFFFFDCDA db  37h ; 7
+[stack]:00007FFFFFFFDCDB db  36h ; 6
+[stack]:00007FFFFFFFDCDC db  37h ; 7
+[stack]:00007FFFFFFFDCDD db  35h ; 5
+[stack]:00007FFFFFFFDCDE db  0Ah
+[stack]:00007FFFFFFFDCDF db  38h ; 8
+[stack]:00007FFFFFFFDCE0 db  39h ; 9
+
+
+
+data:0000555555558011 db  75h ; u
+.data:0000555555558012 db 0BDh
+.data:0000555555558013 db 0B4h
+.data:0000555555558014 db  70h ; p
+.data:0000555555558015 db 0B3h
+.data:0000555555558016 db 0B8h
+.data:0000555555558017 db  7Ah ; z
+.data:0000555555558018 db 0B7h
+.data:0000555555558019 db 0BFh
+.data:000055555555801A db  78h ; x
+.data:000055555555801B db 0B5h
+.data:000055555555801C db 0BDh
+.data:000055555555801D db  62h ; b
+.data:000055555555801E db 0ACh
+.data:000055555555801F db 0AAh
+.data:0000555555558020 db  6Fh ; o
+.data:0000555555558021 db    0
+
+
+eax =2 -> xor third element with 0FFFFFFDBh
+eax < 2 -> if 0 -> xor 0FFFFFFD2h 
+if 1 -> xor 16h 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
